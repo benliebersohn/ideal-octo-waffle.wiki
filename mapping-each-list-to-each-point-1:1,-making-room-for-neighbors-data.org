@@ -1,0 +1,40 @@
+I wish to create many lists, mapping each list to each point 1:1. In each list, I put in connected edges in a given cell. When I create, append, or otherwise add new things, it will be in *bold.*
+In short,
+
+Data:
+
+cell_0: d,a,b
+
+cell_1: c,a,d
+
+cell_2: e,c,d
+
+So I think when we read cell_0, we should create one list per unique ID, and populate it with the other two: 
+
+*a = b, d*
+
+*b = a, d*
+
+*d = b, a*
+
+after that we read the next cell, cell_1, and we append to the previous lists or create a new one if needed:
+
+a = b, d, *c*
+
+b = a, d
+
+*c = a, d*
+
+d = b, a, *c*
+
+lastly, cell_2 gives us the complete lists:
+
+a: b, d, c 
+
+b: a, d
+
+c: a, d, *e*
+
+d: b, a, c, *e*
+
+*e: c, d*
